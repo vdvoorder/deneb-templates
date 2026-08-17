@@ -53,6 +53,7 @@
   },
   "layer": [
     {
+      "description": "Ghost points at the total (unhighlighted) position",
       "mark": {
         "type": "circle",
         "opacity": 0.3,
@@ -60,18 +61,33 @@
       },
       "encoding": {
         "x": {
-          "field": "__1__"
+          "field": "__1__",
+          "type": "quantitative",
+          "title": "__1__"
+        },
+        "y": {
+          "field": "__2__",
+          "type": "quantitative",
+          "title": "__2__"
         }
       }
     },
     {
+      "description": "Points at the highlighted position; null highlights drop out, neutral state overlays the ghosts exactly",
       "mark": {
         "type": "circle",
         "tooltip": true
       },
       "encoding": {
         "x": {
-          "field": "__1____highlight"
+          "field": "__1____highlight",
+          "type": "quantitative",
+          "title": "__1__"
+        },
+        "y": {
+          "field": "__2____highlight",
+          "type": "quantitative",
+          "title": "__2__"
         },
         "opacity": {
           "condition": {
@@ -85,17 +101,5 @@
         }
       }
     }
-  ],
-  "encoding": {
-    "y": {
-      "field": "__0__",
-      "type": "nominal"
-    },
-    "x": {
-      "type": "quantitative",
-      "axis": {
-        "title": "__1__"
-      }
-    }
-  }
+  ]
 }
